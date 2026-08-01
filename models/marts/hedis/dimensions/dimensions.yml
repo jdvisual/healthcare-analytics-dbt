@@ -1,0 +1,54 @@
+ version: 2
+
+models:
+  - name: dim_member
+    description: >
+      One current row per member and source system used by downstream
+      healthcare analytics models.
+
+    columns:
+      - name: member_key
+        description: Surrogate key generated from source system and source member ID.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: source_member_id
+        description: Member identifier from the originating source system.
+        data_tests:
+          - not_null
+
+      - name: source_system
+        description: System from which the member record originated.
+        data_tests:
+          - not_null
+
+      - name: last_modified_date
+        description: Most recent source modification timestamp.
+        data_tests:
+          - not_null
+
+  - name: dim_measure
+    description: One row per measure and measurement year.
+
+    columns:
+      - name: measure_key
+        description: Surrogate key generated from measure code and measurement year.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: measure_code
+        description: Healthcare quality measure identifier.
+        data_tests:
+          - not_null
+
+      - name: measurement_year
+        description: Measurement year associated with the measure.
+        data_tests:
+          - not_null
+
+      - name: last_modified_date
+        description: Most recent source modification timestamp for the measure.
+        data_tests:
+          - not_null

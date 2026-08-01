@@ -1,0 +1,35 @@
+ version: 2
+
+models:
+  - name: fct_member_measure
+    description: One row per member, measure, and measurement year.
+
+    columns:
+      - name: member_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_member')
+                field: member_key
+
+      - name: measure_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_measure')
+                field: measure_key
+
+      - name: source_member_id
+        data_tests:
+          - not_null
+
+      - name: measure_code
+        data_tests:
+          - not_null
+
+      - name: measurement_year
+        data_tests:
+          - not_null
+ 

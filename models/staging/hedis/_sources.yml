@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: STAR_HEDIS_SF
+    schema: RAW
+
+    tables:
+      - name: member_measure
+        identifier: MEMBER_MEASURE
+        description: Raw member measure source table

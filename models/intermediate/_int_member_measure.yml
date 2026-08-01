@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_member_measure_latest
+    description: >
+      Contains the latest member measure record for each member,
+      measure code, and measurement year.
+
+    columns:
+      - name: source_member_id
+        tests:
+          - not_null
+
+      - name: measure_code
+        tests:
+          - not_null
+
+      - name: measurement_year
+        tests:
+          - not_null
+
+      - name: last_modified_date
+        tests:
+          - not_null
